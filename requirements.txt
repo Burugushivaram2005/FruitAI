@@ -1,0 +1,15 @@
+
+
+tensorflow==2.16.1
+numpy<2.0
+opencv-python-headless
+streamlit
+pillow
+pandas
+matplotlib
+scikit-learn
+supabase
+cloudinary
+python-dotenv
+bcrypt
+reportlab
