@@ -151,3 +151,16 @@ To develop an AI-powered application that demonstrates how deep learning and ima
 ## 📜 License
 
 This project was developed for academic and educational purposes.
+## 📸 Application Screenshots
+
+### Dashboard
+![FruitAI Dashboard](screenshots/fruitai_dashboard.png)
+
+### Disease Detection
+![FruitAI Disease Detection](screenshots/fruitai_detection.png)
+
+### Prediction History
+![FruitAI Prediction History](screenshots/fruitai_history.png)
+
+### Admin Dashboard
+![FruitAI Admin Dashboard](screenshots/fruitai_admin.png)
