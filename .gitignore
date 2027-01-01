@@ -34,3 +34,5 @@ database/
 Thumbs.db
 # Keep training datasets local; do not upload to Git
 training/dataset/
+# Local user database
+fruitai_users.db

@@ -1,5 +1,5 @@
 
-
+import streamlit as st
 import sqlite3
 import hashlib
 import secrets
@@ -24,7 +24,6 @@ def init_db():
     conn = get_connection()
     cursor = conn.cursor()
 
-    # USERS TABLE
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,7 +36,6 @@ def init_db():
         )
     """)
 
-    # ADD ADMIN COLUMN TO EXISTING DATABASE
     columns = [
         row[1] for row in cursor.execute(
             "PRAGMA table_info(users)"
@@ -50,7 +48,6 @@ def init_db():
             ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0
         """)
 
-    # PREDICTION HISTORY TABLE
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS prediction_history (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -144,6 +141,19 @@ def login_user(email, password):
     entered_hash = hash_password(password, salt)
 
     if hmac.compare_digest(entered_hash, stored_hash):
+
+        # CLOUD ADMIN EMAIL VERIFICATION
+        try:
+            admin_email = (
+                st.secrets.get("ADMIN_EMAIL", "")
+                .strip()
+                .lower()
+            )
+        except Exception:
+            admin_email = ""
+
+        if admin_email and email == admin_email:
+            is_admin = 1
 
         return {
             "id": user_id,
